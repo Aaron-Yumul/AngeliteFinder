@@ -1,0 +1,52 @@
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="badge badge-lost">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-linecap="round" stroke-width="3"/></svg>
+        Lost Items
+      </span>
+      <h1>Lost Item Reports</h1>
+      <p>Someone may have found what you're looking for. Browse through all reported lost items below.</p>
+    </div>
+  </div>
+</div>
+
+<section class="items-page-section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search lost items..." [(ngModel)]="searchQuery" (input)="applyFilters()">
+      </div>
+      <div class="filter-group">
+        <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          <option value="">All Categories</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+        <select [(ngModel)]="selectedLocation" (change)="applyFilters()">
+          <option value="">All Locations</option>
+          <option *ngFor="let l of locations" [value]="l">{{ l }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-info" *ngIf="filteredItems.length > 0">
+      Showing <strong>{{ filteredItems.length }}</strong> lost item{{ filteredItems.length !== 1 ? 's' : '' }}
+    </div>
+
+    <div class="items-grid" *ngIf="filteredItems.length > 0">
+      <app-item-card *ngFor="let item of filteredItems" [item]="item"></app-item-card>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredItems.length === 0">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>No lost items match your search</h3>
+      <p>Try adjusting the filters or <a routerLink="/report">report your lost item</a></p>
+    </div>
+
+    <div class="page-cta">
+      <p>Can't find your item listed? Let others know what you're looking for.</p>
+      <a routerLink="/report" class="btn btn-primary">Report a Lost Item</a>
+    </div>
+  </div>
+</section>

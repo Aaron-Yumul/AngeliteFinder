@@ -1,0 +1,40 @@
+<section class="browse-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Recent Reports</h2>
+      <p>Browse through the latest lost and found reports from across the HAU campus.</p>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search by item, location, or keyword..." [(ngModel)]="searchQuery" (input)="onSearch()">
+      </div>
+      <div class="filter-tabs">
+        <button [class.active]="activeFilter === 'all'" (click)="setFilter('all')">All</button>
+        <button [class.active]="activeFilter === 'lost'" (click)="setFilter('lost')">
+          <span class="dot dot-lost"></span> Lost
+        </button>
+        <button [class.active]="activeFilter === 'found'" (click)="setFilter('found')">
+          <span class="dot dot-found"></span> Found
+        </button>
+      </div>
+    </div>
+
+    <div class="items-grid" *ngIf="filteredItems.length > 0">
+      <app-item-card *ngFor="let item of filteredItems" [item]="item"></app-item-card>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredItems.length === 0">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>No items found</h3>
+      <p>Try adjusting your search or filter criteria</p>
+    </div>
+
+    <div class="browse-cta">
+      <a routerLink="/lost" class="btn btn-outline-maroon">View All Lost Items</a>
+      <a routerLink="/found" class="btn btn-maroon">View All Found Items</a>
+    </div>
+  </div>
+</section>

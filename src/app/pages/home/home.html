@@ -1,0 +1,70 @@
+<app-hero></app-hero>
+
+<!-- How It Works -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>How Angelite Finder Works</h2>
+      <p>A simple three-step process to help reunite Angelites with their lost belongings.</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="steps-grid">
+      @for (step of steps; track step.title; let i = $index) {
+        <div class="step" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="step-icon-wrap">
+            @if (i === 0) {
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            } @else if (i === 1) {
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            } @else {
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+            }
+          </div>
+          <div class="step-num">{{ i + 1 }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-browse-items></app-browse-items>
+
+<!-- CTA Banner -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-content">
+        <h2>Lost something on campus?</h2>
+        <p>Submit a report and let fellow Angelites help you find it. You can also report items you've found around the university.</p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/report" class="btn btn-primary btn-lg">Report Lost Item</a>
+        <a routerLink="/report" class="btn btn-white btn-lg">Report Found Item</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Locations -->
+<section class="locations-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Common Locations on Campus</h2>
+      <p>Items are most commonly lost or found in these areas across HAU.</p>
+      <div class="accent-line"></div>
+    </div>
+    <div class="locations-grid">
+      @for (loc of locations; track loc.name) {
+        <div class="location-card">
+          <div class="loc-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" [innerHTML]="loc.svg"></svg>
+          </div>
+          <h4>{{ loc.name }}</h4>
+          <p>{{ loc.items }} items reported</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

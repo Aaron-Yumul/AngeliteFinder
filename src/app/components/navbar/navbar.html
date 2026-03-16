@@ -1,0 +1,37 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="container">
+    <a routerLink="/" class="brand">
+      <!-- HAU Shield placeholder logo -->
+      <div class="brand-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 3 L36 10 L36 24 C36 32 28 37 20 39 C12 37 4 32 4 24 L4 10 Z" fill="#7B1C2E" stroke="#B8882A" stroke-width="1.5"/>
+          <text x="20" y="26" text-anchor="middle" font-family="serif" font-weight="bold" font-size="13" fill="#B8882A">HAU</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Angelite Finder</span>
+        <span class="brand-sub">Holy Angel University</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close()">Home</a></li>
+      <li><a routerLink="/lost" routerLinkActive="active" (click)="close()">
+        <span class="dot dot-lost"></span>Lost Items
+      </a></li>
+      <li><a routerLink="/found" routerLinkActive="active" (click)="close()">
+        <span class="dot dot-found"></span>Found Items
+      </a></li>
+      <li class="nav-cta">
+        <a routerLink="/report" class="btn btn-primary btn-sm" (click)="close()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Report Item
+        </a>
+      </li>
+    </ul>
+
+    <button class="hamburger" (click)="toggle()" [class.open]="menuOpen" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>

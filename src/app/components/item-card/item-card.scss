@@ -1,0 +1,99 @@
+.item-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: var(--transition); position: relative; display: flex; flex-direction: column;
+
+  &:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  &.lost  { border-top: 3px solid var(--lost-red); }
+  &.found { border-top: 3px solid var(--found-green); }
+
+  .card-image-placeholder {
+    height: 160px; background: linear-gradient(135deg, var(--cream) 0%, #EDE7E0 100%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    .placeholder-icon { color: var(--maroon); opacity: 0.35; }
+  }
+
+  .card-type-badge { position: absolute; top: 12px; left: 12px; }
+
+  .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
+
+  .card-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    .category { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; color: var(--gold); }
+    .date     { font-size: 11px; color: var(--gray-500); }
+  }
+
+  .card-title { font-size: 1.05rem; font-weight: 700; color: var(--maroon-deeper); line-height: 1.3; }
+
+  .card-desc {
+    font-size: 13px; color: var(--gray-700); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .card-location {
+    font-size: 12px; color: var(--gray-500); display: flex; align-items: center; gap: 5px;
+    svg { color: var(--maroon); opacity: 0.6; flex-shrink: 0; }
+  }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; border-top: 1px solid var(--gray-100); margin-top: auto;
+    .reporter { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray-700); }
+    .avatar {
+      width: 28px; height: 28px; background: var(--maroon); color: var(--white);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(61,12,24,0.5); z-index: 2000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    animation: fadeIn 0.25s ease; backdrop-filter: blur(4px);
+  }
+
+  .modal {
+    background: var(--white); border-radius: var(--radius); padding: 32px;
+    max-width: 440px; width: 100%; position: relative;
+    animation: fadeInUp 0.3s ease; box-shadow: var(--shadow-lg);
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--gray-100); border: none; width: 32px; height: 32px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--gray-700);
+      &:hover { background: var(--gray-300); }
+    }
+
+    .modal-icon {
+      width: 52px; height: 52px; border-radius: 50%; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      &-lost  { background: var(--lost-red-light); color: var(--lost-red); }
+      &-found { background: var(--found-green-light); color: var(--found-green); }
+    }
+
+    h3 { font-size: 1.3rem; margin-bottom: 4px; color: var(--maroon-deeper); }
+
+    .modal-item-title {
+      font-size: 14px; color: var(--gray-500); margin-bottom: 20px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--gray-100);
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+    .contact-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      font-size: 14px; gap: 16px;
+      .label { color: var(--gray-500); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; }
+      .contact-val { color: var(--maroon); font-weight: 600; }
+    }
+
+    .modal-note {
+      font-size: 12px; color: var(--gray-500); background: var(--cream);
+      padding: 12px; border-radius: var(--radius-sm); line-height: 1.6;
+      border-left: 3px solid var(--gold);
+    }
+  }
+}

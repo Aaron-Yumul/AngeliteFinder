@@ -1,0 +1,44 @@
+.items-page-section {
+  padding: 48px 0 80px;
+
+  .toolbar {
+    display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; align-items: center;
+    .search-box {
+      flex: 1; min-width: 250px; position: relative;
+      .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gray-500); }
+      input {
+        width: 100%; padding: 12px 16px 12px 42px;
+        border: 1.5px solid var(--gray-300); border-radius: 8px;
+        font-size: 14px; background: var(--white); font-family: 'DM Sans', sans-serif; transition: var(--transition);
+        &:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,136,42,0.12); }
+      }
+    }
+    .filter-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    select {
+      padding: 11px 36px 11px 14px; border: 1.5px solid var(--gray-300); border-radius: 8px;
+      font-size: 13px; background: var(--white); font-family: 'DM Sans', sans-serif; cursor: pointer;
+      appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center;
+      &:focus { outline: none; border-color: var(--gold); }
+    }
+  }
+
+  .results-info { font-size: 13px; color: var(--gray-500); margin-bottom: 24px; }
+
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; margin-bottom: 48px; }
+
+  .empty-state svg { color: var(--maroon); }
+  .empty-state a { color: var(--maroon); font-weight: 600; }
+
+  .page-cta {
+    background: var(--cream); border-radius: var(--radius); padding: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    border-left: 4px solid var(--gold);
+    p { color: var(--gray-700); font-size: 14px; }
+  }
+}
+
+@media (max-width: 640px) {
+  .items-page-section .toolbar { flex-direction: column; }
+  .items-page-section .filter-group { width: 100%; }
+  .items-page-section .filter-group select { flex: 1; }
+}

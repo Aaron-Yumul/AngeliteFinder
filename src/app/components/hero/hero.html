@@ -1,0 +1,45 @@
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-chevron"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge animate-in">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Holy Angel University — Angeles City, Pampanga
+      </div>
+      <h1 class="animate-in" style="animation-delay:0.1s">
+        Reuniting Angelites<br>With What Matters
+      </h1>
+      <p class="animate-in" style="animation-delay:0.2s">
+        Lost something on campus? Someone found it. Angelite Finder connects students and staff to recover lost belongings across all HAU buildings and facilities.
+      </p>
+      <div class="hero-actions animate-in" style="animation-delay:0.3s">
+        <a routerLink="/lost" class="btn btn-primary btn-lg">Browse Lost Items</a>
+        <a routerLink="/found" class="btn btn-outline btn-lg">Browse Found Items</a>
+      </div>
+    </div>
+    <div class="hero-stats animate-in" style="animation-delay:0.4s">
+      <div class="stat">
+        <span class="stat-num">{{ lostCount }}</span>
+        <span class="stat-label">Lost Reports</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">{{ foundCount }}</span>
+        <span class="stat-label">Found Items</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Available</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>

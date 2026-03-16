@@ -1,0 +1,81 @@
+.hero {
+  background: var(--maroon);
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 0 100px;
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(212,168,75,0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .hero-glow {
+      position: absolute; top: -120px; right: -120px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,75,0.1) 0%, transparent 70%);
+    }
+    /* HAU-style curved/chevron bottom divider */
+    .hero-chevron {
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--cream);
+      clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    }
+  }
+
+  .container { position: relative; z-index: 1; }
+
+  .hero-content { max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,168,75,0.12); border: 1px solid rgba(212,168,75,0.3);
+    color: var(--gold-light); padding: 8px 18px; border-radius: 24px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.4px; margin-bottom: 28px;
+    text-transform: uppercase;
+    svg { opacity: 0.8; }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--white);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+
+  p {
+    font-size: 1.05rem; color: rgba(255,255,255,0.65);
+    line-height: 1.75; margin-bottom: 40px; max-width: 520px;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex; align-items: center; gap: 32px;
+    margin-top: 64px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    .stat { text-align: center; }
+    .stat-num  { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.5px; text-transform: uppercase; }
+    .stat-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    .scroll-arrow {
+      width: 18px; height: 18px;
+      border-right: 2px solid rgba(255,255,255,0.2);
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+      transform: rotate(45deg);
+      animation: bounce 1.5s ease infinite;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 100px 0 80px; }
+  .hero-stats { gap: 20px; }
+  .hero-actions { flex-direction: column; }
+}

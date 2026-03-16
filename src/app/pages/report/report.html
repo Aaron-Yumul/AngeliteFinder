@@ -1,0 +1,145 @@
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <h1>Report an Item</h1>
+      <p>Fill out the form below to report a lost or found item on the HAU campus.</p>
+    </div>
+  </div>
+</div>
+
+<section class="report-section">
+  <div class="container">
+    <div class="report-tabs">
+      <button [class.active]="activeTab === 'lost'" (click)="setTab('lost')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+        I Lost Something
+      </button>
+      <button [class.active]="activeTab === 'found'" (click)="setTab('found')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        I Found Something
+      </button>
+    </div>
+
+    <div class="report-layout">
+      <div class="report-form-wrap">
+        <div class="report-form-header" [class.lost-header]="activeTab==='lost'" [class.found-header]="activeTab==='found'">
+          <h2>{{ activeTab === 'lost' ? 'Report a Lost Item' : 'Report a Found Item' }}</h2>
+          <p>{{ activeTab === 'lost' ? 'Describe what you lost so others can help identify it.' : 'Describe what you found so the owner can identify and claim it.' }}</p>
+        </div>
+
+        <form class="report-form" (ngSubmit)="onSubmit()" #reportForm="ngForm" *ngIf="!submitted">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Item Title *</label>
+              <input type="text" [(ngModel)]="formData.title" name="title" required placeholder="e.g. Black Leather Wallet" #title="ngModel">
+              <div class="form-error" *ngIf="title.invalid && title.touched">Title is required.</div>
+            </div>
+            <div class="form-group">
+              <label>Category *</label>
+              <select [(ngModel)]="formData.category" name="category" required #category="ngModel">
+                <option value="">Select a category</option>
+                <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+              </select>
+              <div class="form-error" *ngIf="category.invalid && category.touched">Category is required.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea [(ngModel)]="formData.description" name="description" required rows="4"
+              placeholder="Describe the item in detail — color, brand, markings, contents, etc." #desc="ngModel"></textarea>
+            <div class="form-error" *ngIf="desc.invalid && desc.touched">Description is required.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Location *</label>
+              <select [(ngModel)]="formData.location" name="location" required #loc="ngModel">
+                <option value="">Select a location</option>
+                <option *ngFor="let l of locations" [value]="l">{{ l }}</option>
+              </select>
+              <div class="form-error" *ngIf="loc.invalid && loc.touched">Location is required.</div>
+            </div>
+            <div class="form-group">
+              <label>Date *</label>
+              <input type="date" [(ngModel)]="formData.date" name="date" required [max]="today" #dateField="ngModel">
+              <div class="form-error" *ngIf="dateField.invalid && dateField.touched">Date is required.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" [(ngModel)]="formData.reporterName" name="reporterName" required placeholder="Your full name" #rname="ngModel">
+              <div class="form-error" *ngIf="rname.invalid && rname.touched">Name is required.</div>
+            </div>
+            <div class="form-group">
+              <label>Contact (Phone or Email) *</label>
+              <input type="text" [(ngModel)]="formData.reporterContact" name="reporterContact" required placeholder="09XX-XXX-XXXX or email" #contact="ngModel">
+              <div class="form-error" *ngIf="contact.invalid && contact.touched">Contact is required.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Tags (optional)</label>
+            <input type="text" [(ngModel)]="tagsInput" name="tags" placeholder="e.g. wallet, black, leather (comma-separated)">
+            <div class="form-hint">Separate tags with commas to help others search for your item.</div>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-lg" [class.btn-maroon]="activeTab==='found'" [class.btn-primary]="activeTab==='lost'" [disabled]="reportForm.invalid">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              {{ activeTab === 'lost' ? 'Submit Lost Report' : 'Submit Found Report' }}
+            </button>
+            <p class="submit-note">By submitting, you agree that your contact info will be visible to others on this platform.</p>
+          </div>
+        </form>
+
+        <!-- Success -->
+        <div class="success-state" *ngIf="submitted">
+          <div class="success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>Report Submitted!</h2>
+          <p>Your {{ activeTab }} item report has been added to the Angelite Finder database. We hope it gets resolved soon!</p>
+          <div class="success-actions">
+            <a routerLink="/{{ activeTab }}" class="btn btn-maroon">View All {{ activeTab | titlecase }} Items</a>
+            <button class="btn btn-outline-maroon" (click)="resetForm()">Submit Another</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-tips">
+        <h3>Tips for a Good Report</h3>
+        <ul>
+          <li>
+            <div class="tip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+            <div><strong>Be Specific</strong><p>Mention brand, color, size, and any unique identifiers like stickers or engravings.</p></div>
+          </li>
+          <li>
+            <div class="tip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><strong>Pinpoint the Location</strong><p>Include the building, room number, or specific area where the item was lost or found.</p></div>
+          </li>
+          <li>
+            <div class="tip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div><strong>Use Helpful Tags</strong><p>Add keywords someone might search for when looking for the item.</p></div>
+          </li>
+          <li>
+            <div class="tip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+            <div><strong>Verify Before Releasing</strong><p>Ask the claimant to describe the item before handing it over. Or bring it to the OSA.</p></div>
+          </li>
+        </ul>
+        <div class="osa-card">
+          <div class="osa-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h4>Office of Student Affairs</h4>
+            <p>You may also drop off or claim items at the OSA office during office hours.</p>
+            <span>Mon–Fri · 7:00AM – 5:00PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

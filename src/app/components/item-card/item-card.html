@@ -1,0 +1,82 @@
+<div class="item-card" [class.lost]="item.type === 'lost'" [class.found]="item.type === 'found'">
+  <!-- Image or placeholder -->
+  <div class="card-image card-image-placeholder">
+    <div class="placeholder-icon">
+      <ng-container [ngSwitch]="item.category">
+        <svg *ngSwitchCase="'Electronics'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <svg *ngSwitchCase="'Accessories'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        <svg *ngSwitchCase="'Documents'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <svg *ngSwitchCase="'School Supplies'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        <svg *ngSwitchCase="'Personal Items'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2v6l-2 3v11h16V11l-2-3V2"/><line x1="6" y1="7" x2="18" y2="7"/></svg>
+        <svg *ngSwitchCase="'Jewelry'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <svg *ngSwitchCase="'Keys'" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <svg *ngSwitchDefault width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      </ng-container>
+    </div>
+    <div class="card-type-badge">
+      <span class="badge" [class.badge-lost]="item.type==='lost'" [class.badge-found]="item.type==='found'">
+        <svg *ngIf="item.type==='lost'" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-linecap="round" stroke-width="3"/></svg>
+        <svg *ngIf="item.type==='found'" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        {{ item.type === 'lost' ? 'Lost' : 'Found' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="category">{{ item.category }}</span>
+      <span class="date">{{ formatDate(item.date) }}</span>
+    </div>
+    <h3 class="card-title">{{ item.title }}</h3>
+    <p class="card-desc">{{ item.description }}</p>
+    <div class="card-location">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {{ item.location }}
+    </div>
+    <div class="card-tags">
+      <span class="tag" *ngFor="let t of item.tags.slice(0, 3)">{{ t }}</span>
+    </div>
+    <div class="card-footer">
+      <div class="reporter">
+        <div class="avatar">{{ item.reporterName.charAt(0) }}</div>
+        <span>{{ item.reporterName }}</span>
+      </div>
+      <button class="btn btn-sm" [class.btn-maroon]="item.type==='lost'" [class.btn-primary]="item.type==='found'" (click)="onContact()">
+        Contact
+      </button>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" *ngIf="showContact" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-icon" [class.modal-icon-lost]="item.type==='lost'" [class.modal-icon-found]="item.type==='found'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+      </div>
+      <h3>Contact Information</h3>
+      <p class="modal-item-title">{{ item.title }}</p>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="label">Reported by</span>
+          <span>{{ item.reporterName }}</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">Contact</span>
+          <span class="contact-val">{{ item.reporterContact }}</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">Date</span>
+          <span>{{ formatDate(item.date) }}</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">Location</span>
+          <span>{{ item.location }}</span>
+        </div>
+      </div>
+      <p class="modal-note">Please reach out respectfully. You may also visit the Office of Student Affairs (OSA) for assistance.</p>
+    </div>
+  </div>
+</div>

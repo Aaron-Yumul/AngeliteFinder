@@ -1,0 +1,52 @@
+<div class="page-header" style="background: var(--maroon-dark);">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="badge badge-found">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        Found Items
+      </span>
+      <h1>Found Item Reports</h1>
+      <p>Someone turned in a found item. Check if it matches what you've lost. Contact the finder or visit the OSA.</p>
+    </div>
+  </div>
+</div>
+
+<section class="items-page-section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search found items..." [(ngModel)]="searchQuery" (input)="applyFilters()">
+      </div>
+      <div class="filter-group">
+        <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          <option value="">All Categories</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+        <select [(ngModel)]="selectedLocation" (change)="applyFilters()">
+          <option value="">All Locations</option>
+          <option *ngFor="let l of locations" [value]="l">{{ l }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-info" *ngIf="filteredItems.length > 0">
+      Showing <strong>{{ filteredItems.length }}</strong> found item{{ filteredItems.length !== 1 ? 's' : '' }}
+    </div>
+
+    <div class="items-grid" *ngIf="filteredItems.length > 0">
+      <app-item-card *ngFor="let item of filteredItems" [item]="item"></app-item-card>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredItems.length === 0">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      <h3>No found items match your search</h3>
+      <p>Try adjusting the filters or <a routerLink="/report">report a found item</a></p>
+    </div>
+
+    <div class="page-cta">
+      <p>Found something on campus? Help a fellow Angelite by reporting it here.</p>
+      <a routerLink="/report" class="btn btn-maroon">Report a Found Item</a>
+    </div>
+  </div>
+</section>
